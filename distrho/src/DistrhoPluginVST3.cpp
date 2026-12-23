@@ -1571,7 +1571,7 @@ public:
                #if DPF_VST3_HAS_INTERNAL_PARAMETERS
                 if (rindex < kVst3InternalParameterCount)
                 {
-                   #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+                   #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
                     // if there are any MIDI CC events as parameter changes, handle them here
                     if (canAppendMoreEvents && rindex >= kVst3InternalParameterMidiCC_start && rindex < kVst3InternalParameterCount)
                     {
@@ -1715,7 +1715,7 @@ public:
         }
       #endif
 
-       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
         if (rindex < kVst3InternalParameterCount)
         {
             const uint32_t index = static_cast<uint32_t>(rindex - kVst3InternalParameterMidiCC_start);
@@ -1813,7 +1813,7 @@ public:
         }
       #endif
 
-       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
         if (rindex < kVst3InternalParameterCount)
         {
             snprintf_i32_utf16(output, d_roundToIntPositive(normalized * 127), 128);
@@ -1889,7 +1889,7 @@ public:
         }
       #endif
 
-       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
         if (rindex < kVst3InternalParameterCount)
         {
             // TODO find CC/channel based on name
@@ -1948,7 +1948,7 @@ public:
         }
       #endif
 
-       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
         if (rindex < kVst3InternalParameterCount)
             return std::round(normalized * 127);
        #endif
@@ -1995,7 +1995,7 @@ public:
         }
       #endif
 
-       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
         if (rindex < kVst3InternalParameterCount)
             return std::max<double>(0.0, std::min<double>(1.0, plain / 127));
        #endif
@@ -3382,7 +3382,7 @@ struct dpf_ctrl2view_connection_point : v3_connection_point_cpp {
 };
 #endif // DISTRHO_PLUGIN_HAS_UI
 
-#if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+#if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
 // --------------------------------------------------------------------------------------------------------------------
 // dpf_midi_mapping
 
@@ -3549,7 +3549,7 @@ struct dpf_edit_controller : v3_edit_controller_cpp {
 
         if (v3_tuid_match(iid, v3_midi_mapping_iid))
         {
-           #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+           #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
             d_debug("query_interface_edit_controller => %p %s %p | OK convert static", self, tuid2str(iid), iface);
             static dpf_midi_mapping midi_mapping;
             static dpf_midi_mapping* midi_mapping_ptr = &midi_mapping;
@@ -4230,7 +4230,7 @@ struct dpf_component : v3_component_cpp {
 
         if (v3_tuid_match(iid, v3_midi_mapping_iid))
         {
-           #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+           #if DISTRHO_PLUGIN_WANT_MIDI_INPUT && DISTRHO_PLUGIN_VST3_WANT_MIDI_MAPPING
             d_debug("query_interface_component => %p %s %p | OK convert static", self, tuid2str(iid), iface);
             static dpf_midi_mapping midi_mapping;
             static dpf_midi_mapping* midi_mapping_ptr = &midi_mapping;
